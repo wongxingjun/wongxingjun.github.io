@@ -1,5 +1,25 @@
 (function(){
         var canvas = $('#canvas');
+        var bgm = document.getElementById('bgm');
+        var bgmStarted = false;
+
+        function playBgmOnce() {
+            if (!bgm || bgmStarted) return;
+            bgm.muted = false;
+            bgm.volume = 1;
+            var playPromise = bgm.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(function () {
+                    bgmStarted = true;
+                }).catch(function () {
+                    // Ignore autoplay rejections; next user gesture will retry.
+                });
+            } else {
+                bgmStarted = true;
+            }
+        }
+
+        $(document).on('pointerdown keydown touchstart click', playBgmOnce);
 		
         if (!canvas[0].getContext) {
             $("#error").show();
@@ -58,6 +78,7 @@
             x = e.pageX - offset.left;
             y = e.pageY - offset.top;
             if (seed.hover(x, y)) {
+                playBgmOnce();
                 hold = 0; 
                 canvas.unbind("click");
                 canvas.unbind("mousemove");
