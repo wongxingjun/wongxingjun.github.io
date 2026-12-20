@@ -1,56 +1,15 @@
-import * as params from '@params';
-
-let fuse; // holds our search engine
+let pages = [];
 let resList = document.getElementById('searchResults');
 let sInput = document.getElementById('searchInput');
 let first, last, current_elem = null
 let resultsAvailable = false;
 
-// load our search index
-window.onload = function () {
-    let xhr = new XMLHttpRequest();
-    xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4) {
-            if (xhr.status === 200) {
-                let data = JSON.parse(xhr.responseText);
-                if (data) {
-                    // fuse.js options; check fuse.js website for details
-                    let options = {
-                        distance: 100,
-                        threshold: 0.4,
-                        ignoreLocation: true,
-                        keys: [
-                            'title',
-                            'permalink',
-                            'summary',
-                            'content'
-                        ]
-                    };
-                    if (params.fuseOpts) {
-                        options = {
-                            isCaseSensitive: params.fuseOpts.iscasesensitive ?? false,
-                            includeScore: params.fuseOpts.includescore ?? false,
-                            includeMatches: params.fuseOpts.includematches ?? false,
-                            minMatchCharLength: params.fuseOpts.minmatchcharlength ?? 1,
-                            shouldSort: params.fuseOpts.shouldsort ?? true,
-                            findAllMatches: params.fuseOpts.findallmatches ?? false,
-                            keys: params.fuseOpts.keys ?? ['title', 'permalink', 'summary', 'content'],
-                            location: params.fuseOpts.location ?? 0,
-                            threshold: params.fuseOpts.threshold ?? 0.4,
-                            distance: params.fuseOpts.distance ?? 100,
-                            ignoreLocation: params.fuseOpts.ignorelocation ?? true
-                        }
-                    }
-                    fuse = new Fuse(data, options); // build the index from the json file
-                }
-            } else {
-                console.log(xhr.responseText);
-            }
-        }
-    };
-    xhr.open('GET', "../index.json");
-    xhr.send();
-}
+fetch('../index.json')
+    .then(response => response.json())
+    .then(data => {
+        pages = data;
+        search();
+    });
 
 function activeToggle(ae) {
     document.querySelectorAll('.focus').forEach(function (element) {
@@ -72,41 +31,39 @@ function reset() {
     sInput.focus(); // shift focus to input box
 }
 
-// execute search as each character is typed
-sInput.onkeyup = function (e) {
-    // run a search query (for "term") every time a letter is typed
-    // in the search box
-    if (fuse) {
-        let results;
-        if (params.fuseOpts) {
-            results = fuse.search(this.value.trim(), {limit: params.fuseOpts.limit}); // the actual query being run using fuse.js along with options
-        } else {
-            results = fuse.search(this.value.trim()); // the actual query being run using fuse.js
-        }
-        if (results.length !== 0) {
-            // build our html if result exists
-            let resultSet = ''; // our results bucket
-
-            for (let item in results) {
-                resultSet += `<li class="post-entry"><header class="entry-header">${results[item].item.title}&nbsp;»</header>` +
-                    `<a href="${results[item].item.permalink}" aria-label="${results[item].item.title}"></a></li>`
+function search() {
+    const query = sInput.value.trim().toLowerCase();
+    const titles = [];
+    const matches = [];
+    if (query) {
+        for (const page of pages) {
+            if (page.title.toLowerCase().includes(query)) {
+                titles.push(page);
+            } else if (page.content.toLowerCase().includes(query)) {
+                matches.push(page);
             }
-
-            resList.innerHTML = resultSet;
-            resultsAvailable = true;
-            first = resList.firstChild;
-            last = resList.lastChild;
-        } else {
-            resultsAvailable = false;
-            resList.innerHTML = '';
         }
     }
+
+    resList.replaceChildren();
+    for (const page of titles.concat(matches)) {
+        const entry = document.createElement('li');
+        entry.className = 'post-entry';
+        const header = document.createElement('header');
+        header.className = 'entry-header';
+        header.textContent = page.title + '\u00a0»';
+        const link = document.createElement('a');
+        link.href = page.permalink;
+        link.setAttribute('aria-label', page.title);
+        entry.append(header, link);
+        resList.append(entry);
+    }
+    first = resList.firstChild;
+    last = resList.lastChild;
+    resultsAvailable = !!first;
 }
 
-sInput.addEventListener('search', function (e) {
-    // clicked on x
-    if (!this.value) reset()
-})
+sInput.addEventListener('input', search);
 
 // kb bindings
 document.onkeydown = function (e) {
