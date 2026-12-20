@@ -1,0 +1,149 @@
+baseURL = 'https://wongxingjun.github.io/'
+title = '行思录'
+theme = 'PaperMod'
+defaultContentLanguage = 'zh'
+languageCode = 'zh-CN'
+hasCJKLanguage = true
+disablePathToLower = true
+timeZone = 'Asia/Shanghai'
+
+[pagination]
+pagerSize = 8
+
+[outputs]
+home = ['HTML', 'RSS', 'JSON']
+
+[params]
+author = 'Mcdull'
+displayFullLangName = true
+mainSections = ['posts']
+dateFormat = '2006-01-02'
+showToc = true
+showCodeCopyButtons = true
+showPostNavLinks = true
+showReadingTime = true
+
+[params.homeInfoParams]
+title = '👋 欢迎来到行思录'
+content = '从 2015 年起，我在这里记录学习笔记，聊聊 Linux 内核、分布式系统和 Spark 源码。'
+
+[[params.socialIcons]]
+name = 'github'
+url = 'https://github.com/wongxingjun'
+
+[[params.socialIcons]]
+name = 'zhihu'
+title = '知乎'
+url = 'https://www.zhihu.com/people/alexjwong'
+
+[[params.socialIcons]]
+name = 'rss'
+url = '/index.xml'
+
+[params.assets]
+favicon = '/figures/mcdull.ico'
+
+[markup.tableOfContents]
+startLevel = 1
+
+[markup.goldmark.renderer]
+unsafe = true
+hardWraps = true
+
+[[menu.main]]
+name = '首页'
+url = '/'
+weight = 1
+
+[[menu.main]]
+name = '分类'
+url = '/categories/'
+weight = 2
+
+[[menu.main]]
+name = '归档'
+url = '/archives/'
+weight = 3
+
+[[menu.main]]
+name = '搜索'
+url = '/search/'
+weight = 4
+
+[[menu.main]]
+name = '标签'
+url = '/tags/'
+weight = 5
+
+[[menu.main]]
+name = '关于'
+url = '/about/'
+weight = 6
+
+[languages.zh]
+languageName = '中文'
+weight = 1
+
+[languages.en]
+languageName = 'English'
+languageCode = 'en'
+title = "Xing'Log"
+weight = 2
+
+[languages.en.params.homeInfoParams]
+title = "👋 Welcome to Xing'Log"
+content = 'Since 2015, I’ve been sharing my notes on the Linux kernel, distributed systems, and Spark source code.'
+
+[[languages.en.params.socialIcons]]
+name = 'github'
+url = 'https://github.com/wongxingjun'
+
+[[languages.en.params.socialIcons]]
+name = 'zhihu'
+title = 'Zhihu'
+url = 'https://www.zhihu.com/people/alexjwong'
+
+[[languages.en.params.socialIcons]]
+name = 'rss'
+url = '/en/index.xml'
+
+[[languages.en.menus.main]]
+name = 'Home'
+url = '/'
+weight = 1
+
+[[languages.en.menus.main]]
+name = 'Categories'
+url = '/categories/'
+weight = 2
+
+[[languages.en.menus.main]]
+name = 'Archives'
+url = '/archives/'
+weight = 3
+
+[[languages.en.menus.main]]
+name = 'Search'
+url = '/search/'
+weight = 4
+
+[[languages.en.menus.main]]
+name = 'Tags'
+url = '/tags/'
+weight = 5
+
+[[languages.en.menus.main]]
+name = 'About'
+url = '/about/'
+weight = 6
+
+# Both interfaces render the same Markdown posts.
+[[module.mounts]]
+source = 'content'
+target = 'content'
+lang = 'zh'
+
+[[module.mounts]]
+source = 'content/posts'
+target = 'content/posts'
+lang = 'en'

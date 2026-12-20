@@ -1,0 +1,8 @@
+{{- /* Hugo translations point to the first page of a list. Keep the current page number. */ -}}
+<script>
+    const languageLink = document.querySelector('.lang-switch a');
+    const paginationPath = location.pathname.match(/page\/\d+\/$/);
+    if (languageLink && paginationPath && document.querySelector('.pagination')) {
+        languageLink.href += paginationPath[0];
+    }
+</script>

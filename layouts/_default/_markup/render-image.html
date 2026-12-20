@@ -1,0 +1,2 @@
+{{- $src := replaceRE `^\.\./\.\./static/figures/` "/figures/" .Destination -}}
+<img loading="lazy" src="{{ $src | safeURL }}" alt="{{ .Text }}" {{ with .Title}} title="{{ . }}" {{ end }} />

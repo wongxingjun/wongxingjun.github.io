@@ -1,0 +1,47 @@
+.first-entry.home-info {
+    min-height: auto;
+}
+
+.post-title {
+    font-size: 36px;
+}
+
+:root {
+    --main-width: clamp(720px, 65vw, 1200px);
+}
+
+@media (min-width: 1280px) {
+    .nav {
+        justify-content: flex-end;
+    }
+
+    .nav .logo {
+        position: fixed;
+        top: 0;
+        right: calc((100% + var(--main-width)) / 2);
+        margin-right: 16px;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    html[lang="en"] #menu {
+        flex-wrap: wrap;
+        gap: 0 12px;
+        line-height: 2.5;
+    }
+
+    html[lang="en"] #menu li + li {
+        margin-inline-start: 0;
+    }
+
+    html[lang="en"] #menu a {
+        font-size: 14px;
+    }
+}
+
+.post-single .post-content {
+    font-size: 17px;
+    line-height: 1.75;
+}
